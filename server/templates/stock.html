@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}<details class="panel fold"><summary>{{ ui.icon('package-plus') }}إضافة صنف</summary><form action="/stock" method="post" class="form-grid">{{ ui.guard() }}
+<label>رمز الصنف<input name="sku" dir="ltr" maxlength="48" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,47}"></label>
+<label>اسم الصنف<input name="name" minlength="2" maxlength="90" required></label>
+<label>الفئة<select name="category">{{ ui.options(labels.STOCK_KINDS) }}</select></label>
+<label>الرصيد الافتتاحي<input name="quantity" type="number" value="0" min="0" max="100000" required></label>
+<label>أقل رصيد للتنبيه<input name="minimum" type="number" min="0" max="100000" required></label>
+<div class="actions full"><button class="btn primary">إضافة للمخزون</button></div></form></details>
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{% for item in items %}<section class="panel pad" id="item-{{ item.id }}"><div class="section-head"><span class="badge {{ 'urgent' if item.quantity<=item.minimum else 'active' }}">{{ 'مخزون منخفض' if item.quantity<=item.minimum else 'متوفر' }}</span><bdi>{{ item.sku }}</bdi></div>
+<h3 class="mt-4">{{ item.name }}</h3><p class="muted">{{ labels.STOCK_KINDS[item.category] }} · الرصيد {{ item.quantity }} · الحد {{ item.minimum }}</p>
+<details class="fold inline-fold mt-4"><summary>{{ ui.icon('arrow-left-right',17) }}تسجيل حركة</summary>
+<form class="stack" action="/stock/{{ item.id }}/movement" method="post">{{ ui.guard() }}<label>النوع<select name="direction"><option value="in">توريد</option><option value="out">صرف</option></select></label>
+<label>عدد الوحدات<input name="amount" type="number" required min="1" max="100000"></label><label>المستفيد عند الصرف<select name="asset_id">{{ ui.devices(assets,none,'اختر أصلًا عند الصرف') }}</select></label>
+{% if item.category=='toner' %}<small>يلزم تحديد طابعة عند صرف الحبر.</small>{% endif %}<label>ملاحظة<input name="note" maxlength="240"></label><button class="btn primary">تسجيل الحركة</button></form></details></section>
+{% else %}<div class="panel full">{{ ui.empty('سجّل أول صنف للمخزون','package-open') }}</div>{% endfor %}</div>
+<section class="panel"><div class="panel-head"><h3>سجل التوريد والصرف</h3></div>{% if ledger %}<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الصنف</th><th>الحركة</th><th>الأصل</th><th>المسؤول</th><th>ملاحظة</th></tr></thead><tbody>
+{% for line in ledger %}<tr><td>{{ ui.when(line.at) }}</td><td>{{ line.item.name }}</td><td><span class="badge {{ 'active' if line.delta>0 else 'in_progress' }}">{{ 'توريد' if line.delta>0 else 'صرف' }} {{ line.delta|abs }}</span></td><td>{{ line.asset.code if line.asset else '—' }}</td><td>{{ line.actor.display_name }}</td><td class="wrap-cell">{{ line.note or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}{{ ui.empty() }}{% endif %}</section>{% endblock %}

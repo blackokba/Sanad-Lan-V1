@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<details class="panel fold"><summary>{{ ui.icon('calendar-plus') }}جدولة مهمة صيانة</summary>
+<form class="form-grid" method="post" action="/maintenance">{{ ui.guard() }}
+<label>الأصل<select name="asset_id" required>{{ ui.devices(assets) }}</select></label><label>الفني<select name="technician_id" required>{{ ui.users(technicians) }}</select></label>
+<label>تاريخ الصيانة<input name="scheduled_on" type="date" required></label><label>التذكير قبل الموعد بالأيام<input type="number" min="0" max="365" name="remind_days" value="3" required></label>
+<label class="full">وصف المهمة<input name="description" minlength="3" maxlength="240" required></label><div class="full actions"><button class="btn primary">جدولة المهمة</button></div></form></details>
+<p class="muted">تظهر التذكيرات في تنبيهات فريق الدعم إلى حين إتمام المهمة.</p>
+<section class="panel">{% for task in tasks %}<article class="entry" id="task-{{ task.id }}"><div class="section-head"><h3><a href="/assets/{{ task.asset_id }}">{{ task.asset.code }}</a> · {{ task.description }}</h3>
+{% if task.finished_at %}<span class="badge resolved">منتهية</span>{% elif task.scheduled_on<today %}<span class="badge urgent">متأخرة</span>{% else %}<span class="badge new">مجدولة</span>{% endif %}</div>
+<p>الموعد <bdi>{{ task.scheduled_on }}</bdi> · {{ task.technician.display_name }} · التذكير قبل {{ task.remind_days }} يوم</p>
+{% if task.finished_at %}<p class="pre">{{ task.result }}</p>{{ ui.when(task.finished_at) }}
+{% elif user.role=='admin' or task.technician_id==user.id %}<details class="fold inline-fold mt-3"><summary>تسجيل الإنجاز</summary><form class="stack" action="/maintenance/{{ task.id }}/finish" method="post">{{ ui.guard() }}<label>ماذا أُنجز؟<textarea name="result" minlength="3" maxlength="900" required></textarea></label><button class="btn primary self-start">إنهاء المهمة</button></form></details>{% endif %}</article>
+{% else %}{{ ui.empty('لا توجد مواعيد صيانة بعد','calendar-days') }}{% endfor %}</section>{% endblock %}

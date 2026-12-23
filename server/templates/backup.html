@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel pad narrow stack"><span class="tile blue">{{ ui.icon('database-backup',25) }}</span><h2>نسخة من قاعدة البيانات</h2>
+{% if postgres %}<p>استخدم أداة pg_dump على خادم PostgreSQL وفق سياسة النسخ في الشركة.</p>{% else %}
+{% if filename %}<p class="notice" role="status">أُنشئت النسخة وفُحصت سلامتها: <bdi>{{ filename }}</bdi></p>{% endif %}
+<p>ينشئ الخادم نسخة SQLite متّسقة تشمل الصور وتستبعد جلسات المتصفح في مجلد <bdi>backups</bdi> داخل مجلد بيانات الخادم. لا تُنزّل النسخة عبر الويب.</p>
+<p class="muted">تحتوي النسخة على بيانات حساسة. انقلها إلى مخزن مشفّر منفصل واختبر الاستعادة كما في دليل الأمان.</p>
+<form action="/admin/backup" method="post" data-confirm="إنشاء نسخة جديدة على الخادم؟">{{ ui.guard() }}<button class="btn primary">إنشاء نسخة الآن</button></form>{% endif %}</section>{% endblock %}

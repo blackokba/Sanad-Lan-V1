@@ -1,0 +1,48 @@
+Sanad LAN | pytest -q | file-backed SQLite and in-process ASGI
+Started: 2026-12-23T10:54:29.292010+00:00
+System: Linux | Python 3.12.3 | SQLite 3.45.1
+39 passed | 0 failures | 0 errors | 0 skipped | 32.538 seconds
+
+PASS  tests.test_controls::test_database_storage_cannot_be_inside_public_static_files  (0.001 s)
+PASS  tests.test_controls::test_support_grant_cannot_be_preassigned_to_a_disabled_account  (0.815 s)
+PASS  tests.test_controls::test_password_change_invalidates_unused_approval  (2.047 s)
+PASS  tests.test_controls::test_consent_views_and_configuration_denials_are_audited  (1.605 s)
+PASS  tests.test_controls::test_printer_mib_fixtures_without_sending_network_packets  (1.005 s)
+PASS  tests.test_devices::test_pairing_heartbeat_and_announcement  (0.866 s)
+PASS  tests.test_devices::test_client_ticket_bound_to_owner_and_rotatable_token  (0.736 s)
+PASS  tests.test_devices::test_changing_asset_assignment_revokes_client  (0.673 s)
+PASS  tests.test_devices::test_client_requires_trusted_origin_and_displays_only_text  (0.001 s)
+PASS  tests.test_devices::test_read_only_printer_configuration_without_any_network_contact  (0.654 s)
+PASS  tests.test_devices::test_printer_mib_calculations  (0.000 s)
+PASS  tests.test_release::test_real_agent_request_encoding_via_in_process_asgi  (0.630 s)
+PASS  tests.test_release::test_recover_copied_snapshot_and_revoke_live_authorizations  (1.979 s)
+PASS  tests.test_release::test_real_app_restart_preserves_account_and_ticket  (0.744 s)
+PASS  tests.test_release::test_badge_polling_does_not_extend_session  (0.567 s)
+PASS  tests.test_release::test_all_ui_resources_are_local  (0.003 s)
+PASS  tests.test_release::test_technician_cannot_change_another_technicians_assigned_work  (1.079 s)
+PASS  tests.test_remote::test_only_employee_can_approve_and_handoff_is_consumed_once  (1.544 s)
+PASS  tests.test_remote::test_denial_and_withdrawal_prevent_handoff  (1.974 s)
+PASS  tests.test_remote::test_expiration_and_grant_revocation  (1.853 s)
+PASS  tests.test_security::test_employee_is_denied_every_administration_page  (0.732 s)
+PASS  tests.test_security::test_employee_cannot_post_management_actions_even_with_own_valid_csrf  (0.754 s)
+PASS  tests.test_security::test_technician_has_operational_not_admin_access  (0.863 s)
+PASS  tests.test_security::test_anonymous_redirect_and_session_rotation  (0.619 s)
+PASS  tests.test_security::test_idle_session_expires_on_server  (0.537 s)
+PASS  tests.test_security::test_csrf_on_login_actions_and_logout  (0.726 s)
+PASS  tests.test_security::test_login_buckets_survive_guest_cookie_changes_and_app_restart  (1.334 s)
+PASS  tests.test_security::test_salts_are_unique_and_second_init_is_refused  (0.644 s)
+PASS  tests.test_security::test_admin_creation_password_change_and_disable  (1.104 s)
+PASS  tests.test_security::test_secure_cookies_origin_and_headers  (0.127 s)
+PASS  tests.test_security::test_backup_is_a_readable_snapshot_with_images_but_no_live_sessions  (0.717 s)
+PASS  tests.test_workflows::test_eight_asset_categories_and_real_change_history  (0.823 s)
+PASS  tests.test_workflows::test_validation_duplicate_serial_and_invalid_dates  (0.673 s)
+PASS  tests.test_workflows::test_qr_links_require_login_and_check_asset_assignment  (0.577 s)
+PASS  tests.test_workflows::test_private_image_ticket_and_comments  (0.676 s)
+PASS  tests.test_workflows::test_invalid_and_oversized_attachments_are_not_saved  (0.550 s)
+PASS  tests.test_workflows::test_ticket_assignment_resolution_and_reports  (0.731 s)
+PASS  tests.test_workflows::test_stock_movements_and_maintenance_reminders  (0.714 s)
+PASS  tests.test_workflows::test_all_demo_pages_and_local_resources_render  (0.638 s)
+
+The test adapter uses httpx; Starlette emits a deprecation warning for this integration.
+No physical printer, Windows desktop, executable build, RustDesk connection, PostgreSQL service or real TLS endpoint was tested.
+See docs/TESTING.md for scope, additional manual checks and release limits.

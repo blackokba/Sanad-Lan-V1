@@ -1,0 +1,15 @@
+{% extends 'document.html' %}
+{% block body %}
+<main class="center-page"><div class="panel login-box">
+  {{ ui.brand() }}
+  <h1 class="mt-7 mb-2">تسجيل الدخول</h1><p class="muted mb-6">{{ 'سجّل الدخول للوصول إلى صفحة الأصل.' if asset else 'الدعم الفني وإدارة الأصول داخل الشركة' }}</p>
+  {% if error %}<p class="notice danger" role="alert">{{ error }}</p>{% endif %}
+  <form action="/login" method="post" class="stack">
+    {{ ui.guard() }}{% if asset %}<input name="asset" type="hidden" value="{{ asset }}">{% endif %}
+    <label>اسم المستخدم<input name="username" autocomplete="username" maxlength="48" dir="ltr" required autofocus></label>
+    <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" maxlength="200" dir="ltr" required></label>
+    <button class="btn primary">تسجيل الدخول{{ ui.icon('arrow-left',18) }}</button>
+  </form>
+  <div class="auth-foot">{{ ui.icon('shield-check',17) }}للحصول على حساب أو استعادة كلمة المرور تواصل مع المدير.</div>
+</div></main>
+<nav aria-label="Language" style="display:flex;gap:1rem;justify-content:center;padding:.5rem"><a href="/lang/ar">العربية</a><a href="/lang/fr">Français</a><a href="/lang/en">English</a></nav>{% endblock %}

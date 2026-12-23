@@ -1,0 +1,115 @@
+Sanad-LAN/
+├── client/
+│   ├── __init__.py
+│   ├── agent.py
+│   └── core.py
+├── deploy/
+│   └── Caddyfile
+├── docs/
+│   ├── INSTALL.md
+│   ├── SCHEMA.md
+│   ├── SECURITY.md
+│   ├── TESTING.md
+│   ├── TREE.txt
+│   ├── USAGE.md
+│   ├── handbook.css
+│   ├── handbook.js
+│   ├── schema.sql
+│   └── test-results.txt
+├── licenses/
+│   ├── Alexandria.txt
+│   ├── IBM-Plex.txt
+│   ├── Lucide.txt
+│   ├── TailwindCSS.txt
+│   └── dejavu.txt
+├── scripts/
+│   ├── backup.ps1
+│   ├── build-client.ps1
+│   └── start-server.ps1
+├── server/
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── agent.py
+│   │   ├── assets.py
+│   │   ├── auth.py
+│   │   ├── dashboard.py
+│   │   ├── operations.py
+│   │   ├── remote.py
+│   │   ├── reports.py
+│   │   └── tickets.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── alerts.py
+│   │   ├── analytics.py
+│   │   ├── consents.py
+│   │   ├── printers.py
+│   │   └── tickets.py
+│   ├── static/
+│   │   ├── fonts/
+│   │   │   ├── DejaVuSans.ttf
+│   │   │   ├── alexandria-arabic-wght-normal.woff2
+│   │   │   ├── alexandria-latin-wght-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-arabic-400-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-arabic-500-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-arabic-600-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-arabic-700-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-latin-400-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-latin-500-normal.woff2
+│   │   │   ├── ibm-plex-sans-arabic-latin-600-normal.woff2
+│   │   │   └── ibm-plex-sans-arabic-latin-700-normal.woff2
+│   │   ├── app.css
+│   │   ├── fonts.css
+│   │   ├── icons.svg
+│   │   ├── mark.svg
+│   │   ├── source.css
+│   │   └── ui.js
+│   ├── templates/
+│   │   ├── account.html
+│   │   ├── alerts.html
+│   │   ├── announcements.html
+│   │   ├── asset.html
+│   │   ├── asset_form.html
+│   │   ├── assets.html
+│   │   ├── audit.html
+│   │   ├── backup.html
+│   │   ├── base.html
+│   │   ├── dashboard.html
+│   │   ├── document.html
+│   │   ├── error.html
+│   │   ├── login.html
+│   │   ├── maintenance.html
+│   │   ├── pair.html
+│   │   ├── printers.html
+│   │   ├── reports.html
+│   │   ├── stock.html
+│   │   ├── ticket.html
+│   │   ├── ticket_form.html
+│   │   ├── tickets.html
+│   │   ├── ui.html
+│   │   └── users.html
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── common.py
+│   ├── database.py
+│   ├── demo.py
+│   ├── labels.py
+│   ├── main.py
+│   ├── models.py
+│   ├── security.py
+│   └── settings.py
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_controls.py
+│   ├── test_devices.py
+│   ├── test_release.py
+│   ├── test_remote.py
+│   ├── test_security.py
+│   └── test_workflows.py
+├── README.md
+├── START.html
+├── pytest.ini
+├── requirements-client.txt
+├── requirements-dev.txt
+└── requirements.txt

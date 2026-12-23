@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block actions %}<a class="btn" href="/alerts">{{ ui.icon('refresh-cw',17) }}تحديث</a>{% endblock %}
+{% block content %}<p class="muted">تُحسب التنبيهات من آخر حالة مسجلة. غياب العميل لأكثر من خمس دقائق أو بقاء 10% من القرص أو أقل يستدعي المراجعة. يتحدث العدد كل دقيقة.</p>
+<section class="panel"><div class="panel-head"><h3>التنبيهات النشطة <span class="mini-count">{{ warnings|length }}</span></h3></div>{% for warning in warnings %}{{ ui.warning(warning) }}{% else %}{{ ui.empty('لا توجد تنبيهات نشطة','bell') }}{% endfor %}</section>{% endblock %}

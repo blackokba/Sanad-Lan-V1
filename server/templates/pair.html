@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel pad narrow stack"><h2>{{ asset.code }} · رمز خاص بهذا الحاسوب</h2><p>افتح العميل على الحاسوب المكلّف به {{ asset.assignee.display_name }}. أدخل هذا العنوان والرمز هناك فقط، ولا ترسله في تذكرة.</p>
+<label>الخادم<input readonly dir="ltr" value="{{ base_url }}"></label><label>الرمز · لن يُعرض مرة أخرى<input id="device-token" readonly dir="ltr" value="{{ token }}" autocomplete="off"></label>
+<button id="copy-token" class="btn">{{ ui.icon('copy') }}نسخ الرمز</button><p class="notice">يلزم عنوان HTTPS داخلي موثوق لحاسوب آخر. عنوان 127.0.0.1 للتجربة على نفس الحاسوب فقط. امسح الحافظة بعد الربط.</p>
+<a class="btn primary" href="/assets/{{ asset.id }}">العودة إلى الأصل</a></section>{% endblock %}

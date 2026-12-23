@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="two-col reverse"><section class="panel pad"><form class="stack" method="post" action="/admin/announcements">{{ ui.guard() }}<h3>نشر إعلان</h3>
+<label>العنوان<input name="title" minlength="2" maxlength="120" required></label>
+<label>الرسالة<textarea name="message" rows="5" minlength="3" maxlength="1200" required></textarea></label>
+<label>يُعرض حتى نهاية يوم<input name="through" type="date" min="{{ today }}" required></label><button class="btn primary">نشر للموظفين</button><p class="muted">تعرض اللوحة والعميل أحدث عشرة إعلانات سارية.</p></form></section>
+<section class="panel"><div class="panel-head"><h3>سجل الإعلانات</h3></div>{% for notice in rows %}<article class="entry"><strong>{{ notice.title }}</strong><p class="pre">{{ notice.message }}</p><small>حتى {{ notice.through }}</small>
+{% if notice.active and notice.through>=today %}<form class="mt-3" action="/admin/announcements/{{ notice.id }}/end" method="post">{{ ui.guard() }}<button class="btn small">إيقاف العرض</button></form>{% else %}<span class="badge retired">منتهي</span>{% endif %}</article>{% else %}{{ ui.empty() }}{% endfor %}</section></div>
+{% endblock %}

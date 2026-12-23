@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block actions %}<a class="btn primary" href="/tickets/new">{{ ui.icon('plus',18) }}تذكرة جديدة</a>{% endblock %}
+{% block content %}
+<form action="/tickets" method="get" class="panel filters"><label class="search">{{ ui.icon('search',18) }}<input aria-label="بحث عن تذكرة" name="q" value="{{ q }}" maxlength="100" placeholder="رقم التذكرة أو عنوانها"></label>
+<select name="status" aria-label="الحالة">{{ ui.options(labels.TICKET_STATES,status,'جميع الحالات') }}</select>
+{% if user.role=='technician' %}<label class="inline-check"><input type="checkbox" name="mine" value="true" {% if mine %}checked{% endif %}>المسندة إليّ</label>{% endif %}<button class="btn">تطبيق</button>{% if q or status or mine %}<a href="/tickets" class="text-link">مسح</a>{% endif %}</form>
+<section class="panel"><div class="panel-head"><h3>التذاكر <span class="mini-count">{{ rows|length }}</span></h3></div>{{ ui.tickets(rows) }}</section>
+{% endblock %}

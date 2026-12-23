@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block actions %}<a href="/tickets" class="btn">جميع التذاكر{{ ui.icon('arrow-left',17) }}</a>{% endblock %}
+{% block content %}
+<div class="two-col"><div class="stack">
+<section class="panel pad stack"><div class="actions">{{ ui.badge(labels.TICKET_STATES,ticket.status) }}{{ ui.badge(labels.PRIORITIES,ticket.priority) }}</div><h2>{{ ticket.subject }}</h2><p class="pre">{{ ticket.description }}</p>
+{% if has_image %}<a href="/tickets/{{ ticket.id }}/image" target="_blank" rel="noopener"><img src="/tickets/{{ ticket.id }}/image" alt="صورة البلاغ" class="attachment"></a>{% endif %}
+<dl>{{ ui.line('مقدم البلاغ',ticket.owner.display_name) }}{{ ui.line('تاريخ الفتح',ui.when(ticket.created_at)) }}{% if ticket.resolved_at %}{{ ui.line('تاريخ الحل',ui.when(ticket.resolved_at)) }}{% endif %}
+{% if ticket.asset and (user.staff or ticket.asset.assignee_id==user.id) %}<div class="detail-row"><dt>الأصل المرتبط</dt><dd><a class="text-link" href="/assets/{{ ticket.asset.id }}">{{ ticket.asset.code }} · {{ ticket.asset.name }}</a></dd></div>{% endif %}
+{{ ui.line('الفني المسؤول',ticket.technician.display_name if ticket.technician else 'غير معيّن') }}</dl></section>
+<section class="panel pad" id="timeline"><h3>الخط الزمني والتعليقات</h3><div class="timeline">{% for event in events %}<article class="{{ event.kind }}"><strong>{{ event.actor.display_name if event.actor else 'النظام' }}</strong> {{ ui.when(event.at) }}<p class="pre">{{ event.message }}</p></article>{% endfor %}</div>
+<form action="/tickets/{{ ticket.id }}/comment" method="post" class="stack mt-5">{{ ui.guard() }}<label>أضف تعليقًا<textarea name="message" maxlength="3000" rows="3" required></textarea></label><button class="btn primary self-start">{{ ui.icon('message-square',17) }}نشر التعليق</button></form>
+</section></div>
+<div class="stack">
+{% if user.role=='admin' or (user.role=='technician' and ticket.technician_id in [none,user.id]) %}
+<section class="panel pad"><form class="stack" action="/tickets/{{ ticket.id }}/manage" method="post">{{ ui.guard() }}<h3>إدارة التذكرة</h3>
+{% if user.role=='admin' %}<label>الفني<select name="technician_id">{{ ui.users(technicians,ticket.technician_id,'غير معيّن') }}</select></label>{% else %}<input type="hidden" name="technician_id" value="{{ user.id }}"><p class="muted">سيكون البلاغ مسندًا إليك عند الحفظ.</p>{% endif %}
+<label>الحالة<select name="status">{{ ui.options(labels.TICKET_STATES,ticket.status) }}</select></label>
+<label>الأولوية<select name="priority">{{ ui.options(labels.PRIORITIES,ticket.priority) }}</select></label><button class="btn primary">حفظ التحديث</button></form></section>
+{% endif %}
+{% if consent or can_request or ticket.asset and ticket.asset.kind=='computer' %}
+<section class="panel pad stack"><div class="flex items-center gap-2">{{ ui.icon('monitor-check',22) }}<h3>الدعم عن بُعد</h3></div>
+{% if consent %}<div>{{ ui.badge(labels.REMOTE_STATES,consent.state) }}</div><p>الفني: {{ consent.technician.display_name }}</p>
+{% if consent.state in ['pending','approved'] %}<p class="muted">تنتهي المهلة {{ ui.when(consent.valid_until) }}</p>{% endif %}
+{% if consent.state=='pending' and user.id==consent.employee_id %}<p>هل توافق على إحالة حاسوبك إلى RustDesk لمرة واحدة لمدة خمس دقائق؟ لا تقبل في التطبيق الخارجي إلا عند التحقق من هوية الفني.</p>
+<form class="actions" action="/remote/{{ consent.id }}/decision" method="post">{{ ui.guard() }}<button class="btn primary" name="decision" value="approve">أوافق</button><button class="btn danger" name="decision" value="deny">أرفض</button></form>{% endif %}
+{% if consent.state=='approved' and consent.technician_id==user.id and user.remote_allowed %}<form method="post" action="/remote/{{ consent.id }}/launch" data-confirm="يُستهلك إذن الموظف عند تمرير الرابط، حتى إن لم يفتح البرنامج. متابعة؟">{{ ui.guard() }}<button class="btn primary">{{ ui.icon('external-link',17) }}فتح RustDesk</button></form>{% endif %}
+{% if consent.state in ['pending','approved'] and (user.id==consent.technician_id or (user.id==consent.employee_id and consent.state=='approved')) %}<form action="/remote/{{ consent.id }}/cancel" method="post">{{ ui.guard() }}<button class="btn danger">سحب الإذن أو الطلب</button></form>{% endif %}
+{% if consent.state=='launched' and consent.technician_id==user.id and user.remote_allowed %}<form method="post" action="/remote/{{ consent.id }}/finish" class="stack">{{ ui.guard() }}<label>نتيجة الإحالة اليدوية<input name="outcome" required minlength="3" maxlength="400"></label><button class="btn primary">توثيق النتيجة</button></form>{% endif %}
+{% endif %}
+{% if can_request %}<form action="/remote/request/{{ ticket.id }}" method="post">{{ ui.guard() }}<button class="btn primary">طلب موافقة الموظف</button></form>{% endif %}
+{% if not consent and not can_request %}<p class="muted">لا يوجد طلب إذن. يتاح الطلب للفني المخوّل المعيّن، بعد ربط حاسوب الموظف بالإعدادات.</p>{% endif %}
+<p class="muted">حدّث الصفحة لمتابعة القرار. فتح الرابط لا يثبت الاتصال. وافق على الاتصال أو أنهِه داخل RustDesk نفسه.</p><a class="text-link" href="/tickets/{{ ticket.id }}">{{ ui.icon('refresh-cw',15) }}تحديث الحالة</a></section>
+{% endif %}
+</div></div>
+{% endblock %}

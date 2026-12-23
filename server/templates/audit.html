@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block actions %}<a class="btn" href="/admin/audit{{ '' if remote else '?remote=true' }}">{{ 'جميع الأحداث' if remote else 'الدعم عن بُعد فقط' }}</a>{% endblock %}
+{% block content %}
+<p class="muted">الأحدث أولًا · لا تمثّل الإحالة إلى RustDesk تأكيدًا لاتصال خارجي. تُراجع سجلات الأداة على خادمها.</p>
+<section class="panel">{% if rows %}<div class="table-wrap"><table><thead><tr><th>التوقيت</th><th>الحساب والمصدر</th><th>العملية</th><th>السجل</th><th>التفاصيل</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><time dir="ltr" title="{{ zone }}">{{ stamp(row.at, true) }}</time><small>#{{ row.id }}</small></td><td>{{ row.actor.display_name if row.actor else '—' }}<small><bdi>{{ row.source }}</bdi></small></td><td>{{ labels.AUDIT_ACTIONS.get(row.action,'حدث مسجّل') }}<small><bdi>{{ row.action }}</bdi></small></td><td><bdi>{{ row.target }}</bdi></td><td class="wrap-cell">{{ row.detail or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}{{ ui.empty() }}{% endif %}</section>
+<div class="actions">{% if more %}<a class="btn" href="/admin/audit?cursor={{ rows[-1].id }}&amp;remote={{ 'true' if remote else 'false' }}">السجلات الأقدم</a>{% endif %}<a class="text-link" href="/admin/audit{{ '?remote=true' if remote else '' }}">تحديث السجل</a></div>
+{% endblock %}

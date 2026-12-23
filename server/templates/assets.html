@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block actions %}{% if user.role=='admin' %}<a class="btn primary" href="/assets/new">{{ ui.icon('plus',18) }}إضافة أصل</a>{% endif %}{% endblock %}
+{% block content %}
+<form class="panel filters" method="get" action="/assets"><label class="search">{{ ui.icon('search',18) }}<input aria-label="البحث عن أصل" placeholder="ابحث بالمعرّف، الاسم، الموقع أو الرقم التسلسلي" name="q" value="{{ q }}" maxlength="90"></label>
+<select aria-label="نوع الأصل" name="kind">{{ ui.options(labels.KINDS,kind,'جميع الأنواع') }}</select><select aria-label="حالة الأصل" name="status">{{ ui.options(labels.ASSET_STATES,status,'جميع الحالات') }}</select><button class="btn">تطبيق</button>{% if kind or q or status %}<a href="/assets" class="text-link">مسح</a>{% endif %}</form>
+<section class="panel"><div class="panel-head"><h3>{{ 'سجل الأصول' if user.staff else 'أصولي' }} <span class="mini-count">{{ rows|length }}</span></h3></div>
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>الأصل</th><th>النوع</th><th>الموقع</th><th>المكلّف</th><th>نهاية الضمان</th><th>الحالة</th><th></th></tr></thead><tbody>
+{% for asset in rows %}<tr><td><a class="flex items-center gap-3" href="/assets/{{ asset.id }}"><span class="tile blue tiny">{{ ui.icon(labels.ASSET_ICONS[asset.kind],19) }}</span><div><strong>{{ asset.name }}</strong><small><bdi>{{ asset.code }}</bdi></small></div></a></td><td>{{ labels.KINDS[asset.kind] }}</td><td>{{ asset.location }}</td><td>{{ asset.assignee.display_name if asset.assignee else 'غير مكلّف' }}</td><td><bdi class="{{ 'expired-date' if asset.warranty_end<today else '' }}">{{ asset.warranty_end }}</bdi></td><td>{{ ui.badge(labels.ASSET_STATES,asset.status) }}</td><td><a href="/assets/{{ asset.id }}" class="chev" aria-label="عرض {{ asset.code }}">{{ ui.icon('chevron-left',17) }}</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ ui.empty('لا توجد أصول مطابقة','boxes') }}{% endif %}</section>
+{% endblock %}

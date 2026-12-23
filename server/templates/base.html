@@ -1,0 +1,38 @@
+{% extends 'document.html' %}
+{% block body %}
+<button aria-label="إخفاء القائمة" id="shade" hidden></button>
+<aside class="sidebar" id="sidebar">
+  <div class="brand-bar">{{ ui.brand() }}<button class="menu-trigger ghost" aria-label="طي القائمة">{{ ui.icon('x') }}</button></div>
+  <nav class="side-nav" aria-label="القائمة الرئيسية">
+    <p>مساحة العمل</p>
+    {{ ui.nav('dashboard','/','لوحة التحكم','layout-dashboard') }}
+    {{ ui.nav('tickets','/tickets','تذاكر الدعم','tickets') }}
+    {{ ui.nav('assets','/assets','الأصول','boxes') }}
+    {% if user.staff %}
+    {{ ui.nav('alerts','/alerts','التنبيهات','bell') }}
+    <p>التشغيل</p>
+    {{ ui.nav('printers','/printers','الطابعات','printer') }}
+    {{ ui.nav('stock','/stock','المخزون','package') }}
+    {{ ui.nav('maintenance','/maintenance','جدول الصيانة','calendar-clock') }}
+    {{ ui.nav('reports','/reports','التقارير','chart-column') }}
+    {% endif %}
+    {% if user.role=='admin' %}
+    <p>الإدارة</p>
+    {{ ui.nav('users','/admin/users','المستخدمون','users') }}
+    {{ ui.nav('announcements','/admin/announcements','الإعلانات','megaphone') }}
+    {{ ui.nav('audit','/admin/audit','سجل التدقيق','shield-check') }}
+    {{ ui.nav('backup','/admin/backup','النسخ الاحتياطي','database-backup') }}
+    {% endif %}
+  </nav>
+  <div class="identity"><a class="flex min-w-0 grow items-center gap-3" href="/account" title="إدارة حسابي"><span class="avatar">{{ user.display_name[:1] }}</span><div class="min-w-0"><strong class="truncate block">{{ user.display_name }}</strong><small>{{ labels.ROLES[user.role] }}</small></div></a>
+    <form action="/logout" method="post">{{ ui.guard() }}<button class="ghost" title="تسجيل الخروج" aria-label="تسجيل الخروج">{{ ui.icon('log-out',18) }}</button></form>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="flex items-center gap-3"><button class="menu-trigger ghost" aria-controls="sidebar" aria-label="عرض القائمة">{{ ui.icon('menu',23) }}</button><h1>{{ title }}</h1></div>
+    <div class="actions">{% if request.app.state.training %}<span class="badge urgent training">بيانات تدريبية</span>{% endif %}{% block actions %}{% endblock %}</div>
+  </header>
+  <main>{% if request.app.state.training %}<div class="training-mobile">بيانات تدريبية وهمية</div>{% endif %}{% block content %}{% endblock %}<nav aria-label="Language" style="display:flex;gap:1rem;justify-content:center;padding:.5rem"><a href="/lang/ar">العربية</a><a href="/lang/fr">Français</a><a href="/lang/en">English</a></nav></main>
+  <footer>سند  ·  نظام الدعم الفني وإدارة الأصول <span>منطقة الوقت: <bdi>{{ zone }}</bdi></span></footer>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel pad"><h2>بيانات الأصل</h2>
+<form class="form-grid mt-6" method="post" action="{{ '/assets/' ~ asset.id ~ '/edit' if asset else '/assets' }}">{{ ui.guard() }}
+<label>معرّف فريد<input dir="ltr" name="code" maxlength="48" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{0,47}" value="{{ asset.code if asset else '' }}" required {% if asset %}readonly{% endif %}><small>أحرف لاتينية وأرقام أو شرطات ونقاط</small></label>
+<label>النوع{% if asset %}<input type="hidden" name="kind" value="{{ asset.kind }}"><input readonly value="{{ labels.KINDS[asset.kind] }}">{% else %}<select name="kind" required>{{ ui.options(labels.KINDS,'','اختر نوع الأصل') }}</select>{% endif %}</label>
+<label>اسم الجهاز أو الطراز<input name="name" minlength="2" maxlength="100" value="{{ asset.name if asset else '' }}" required></label>
+<label>الرقم التسلسلي<input dir="ltr" name="serial" maxlength="100" value="{{ asset.serial if asset else '' }}" required></label>
+<label>الموقع<input name="location" maxlength="120" value="{{ asset.location if asset else '' }}" required></label>
+<label>الموظف المكلّف<select name="assignee_id">{{ ui.users(employees,asset.assignee_id if asset else none,'غير مكلّف') }}</select></label>
+<label>تاريخ الشراء<input type="date" name="purchased_on" value="{{ asset.purchased_on if asset else '' }}" min="1970-01-01" max="{{ today }}" required></label>
+<label>نهاية الضمان<input type="date" name="warranty_end" value="{{ asset.warranty_end if asset else '' }}" required></label>
+<label>الحالة<select name="status">{{ ui.options(labels.ASSET_STATES,asset.status if asset else 'active') }}</select></label>
+{% if asset and asset.kind=='computer' %}<p class="muted">تغيير الموظف أو الحالة أو الرقم التسلسلي يلغي الرمز وإعداد RustDesk والأذونات السابقة.</p>{% endif %}
+<div class="actions full"><button class="btn primary">حفظ الأصل</button><a href="/assets{{ '/' ~ asset.id if asset else '' }}" class="btn">إلغاء</a></div></form></section>{% endblock %}

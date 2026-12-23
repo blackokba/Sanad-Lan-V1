@@ -1,0 +1,23 @@
+{% macro icon(name, size=20) -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>{%- endmacro %}
+{% macro guard() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro brand() %}<a class="brand" href="/"><img src="/static/mark.svg" width="39" height="39" alt="">سَند</a>{% endmacro %}
+{% macro nav(key, url, title, symbol) %}<a href="{{ url }}" class="nav-item{% if section == key %} current{% endif %}" {% if section==key %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ title }}</span>{% if key=='alerts' %}<span class="counter" id="alert-count" hidden></span>{% endif %}</a>{% endmacro %}
+{% macro badge(mapping,value) %}<span class="badge {{ value }}">{{ mapping[value] }}</span>{% endmacro %}
+{% macro options(mapping,current='',empty='') %}{% if empty %}<option value="">{{ empty }}</option>{% endif %}{% for key, value in mapping.items() %}<option value="{{ key }}" {% if key==current %}selected{% endif %}>{{ value }}</option>{% endfor %}{% endmacro %}
+{% macro users(people, current=None, empty='') %}<option value="">{{ empty or 'اختر مستخدمًا' }}</option>{% for u in people %}<option value="{{ u.id }}" {% if u.id==current %}selected{% endif %}>{{ u.display_name }} · {{ u.username }}</option>{% endfor %}{% endmacro %}
+{% macro devices(assets, current=None, empty='اختر أصلًا') %}<option value="">{{ empty }}</option>{% for item in assets %}<option value="{{ item.id }}" {% if item.id==current %}selected{% endif %}>{{ item.code }} · {{ item.name }}</option>{% endfor %}{% endmacro %}
+{% macro when(value) %}<time dir="ltr" title="{{ zone }}">{{ stamp(value) }}</time>{% endmacro %}
+{% macro empty(title='لا توجد سجلات بعد', symbol='inbox') %}<div class="empty">{{ icon(symbol,32) }}<p>{{ title }}</p></div>{% endmacro %}
+{% macro metric(title,value,symbol,color,url='') %}
+<{{ 'a' if url else 'div' }} {% if url %}href="{{ url }}"{% endif %} class="panel metric"><span class="tile {{ color }}">{{ icon(symbol,24) }}</span><div><p>{{ title }}</p><strong dir="ltr">{{ value }}</strong></div></{{ 'a' if url else 'div' }}>
+{% endmacro %}
+{% macro warning(entry) %}<a class="alert-row" href="{{ entry.href }}"><span class="tile {{ 'red' if entry.urgent else 'orange' }}">{{ icon(entry.icon,19) }}</span><div class="grow"><strong>{{ entry.title }}</strong><p>{{ entry.detail }}</p></div>{{ icon('chevron-left',16) }}</a>{% endmacro %}
+{% macro tickets(rows, compact=false) %}
+{% if rows %}<div class="table-wrap{% if compact %} brief{% endif %}"><table><thead><tr><th>التذكرة</th>{% if not compact %}<th>الأصل</th>{% endif %}<th>الأولوية</th><th>الحالة</th>{% if not compact %}<th>الفني</th><th>الإنشاء</th>{% endif %}<th aria-label="عرض"></th></tr></thead><tbody>
+{% for ticket in rows %}<tr><td class="subject"><a href="/tickets/{{ ticket.id }}"><bdi>#{{ ticket.id }}</bdi> {{ ticket.subject }}</a>{% if user.staff %}<small>{{ ticket.owner.display_name }}</small>{% endif %}</td>
+{% if not compact %}<td>{{ ticket.asset.code if ticket.asset and (user.staff or ticket.asset.assignee_id==user.id) else '—' }}</td>{% endif %}<td>{{ badge(labels.PRIORITIES,ticket.priority) }}</td><td>{{ badge(labels.TICKET_STATES,ticket.status) }}</td>
+{% if not compact %}<td>{{ ticket.technician.display_name if ticket.technician else 'غير معيّن' }}</td><td>{{ when(ticket.created_at) }}</td>{% endif %}<td><a class="chev" href="/tickets/{{ ticket.id }}" aria-label="عرض التذكرة {{ ticket.id }}">{{ icon('chevron-left',17) }}</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}{{ empty('لا توجد تذاكر هنا','ticket') }}{% endif %}
+{% endmacro %}
+{% macro line(k, v) %}<div class="detail-row"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endmacro %}
+{% macro pct(value) %}{% if value is not none %}<span dir="ltr">{{ value }}%</span><progress max="100" value="{{ value }}"></progress>{% else %}<span class="muted">غير متاح</span>{% endif %}{% endmacro %}

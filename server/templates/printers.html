@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="muted">آخر استجابة لطلبات SNMP للقراءة فقط، كل خمس دقائق للطابعات النشطة المعدّة. عدم الاستجابة لا يثبت انقطاع الكهرباء. قد لا تدعم الطابعة قراءة الكمية.</p>
+<div class="grid lg:grid-cols-2 gap-5 items-start">{% for asset in assets %}{% set printer = configs.get(asset.id) %}
+<section class="panel pad stack" id="printer-{{ asset.id }}"><div class="section-head"><span class="tile blue">{{ ui.icon('printer',23) }}</span>{% if printer %}{{ ui.badge(labels.PRINTER_STATES,printer.state) }}{% else %}<span class="badge stored">غير مُعدّة</span>{% endif %}</div>
+<h3><a href="/assets/{{ asset.id }}">{{ asset.code }} · {{ asset.name }}</a></h3><p>{{ asset.location }} · {{ labels.ASSET_STATES[asset.status] }}</p>
+{% if printer %}<p class="muted"><bdi>{{ printer.address }}</bdi> · آخر محاولة {{ ui.when(printer.checked_at) }}</p>
+<div class="grid grid-cols-2 gap-5"><div>الحبر {{ ui.pct(printer.toner) }}</div><div>الورق {{ ui.pct(printer.paper) }}</div></div>
+{% if asset.status=='active' %}<form action="/printers/{{ asset.id }}/read" method="post">{{ ui.guard() }}<button class="btn small">{{ ui.icon('refresh-cw',16) }}قراءة الآن</button></form>{% endif %}{% endif %}
+{% if user.role=='admin' and asset.status=='active' %}<details class="fold inline-fold"><summary>إعداد القراءة</summary>
+<form class="form-grid" action="/printers/{{ asset.id }}/config" method="post">{{ ui.guard() }}
+<p class="muted full">اجعل صلاحية مجتمع SNMP للقراءة فقط. عيّن سر الطابعة في متغير بيئة الخادم <bdi>SANAD_SNMP_{{ asset.id }}</bdi> ثم أعد تشغيل الخدمة. تأكد من الفهارس في دليل الجهاز.</p>
+<label>عنوان IPv4 الخاص<input name="address" dir="ltr" maxlength="15" value="{{ printer.address if printer else '' }}" required></label>
+<label>فهرس الجهاز<input type="number" name="device_index" min="1" max="65535" value="{{ printer.device_index if printer else 1 }}" required></label>
+<label>فهرس الحبر<input type="number" name="supply_index" min="1" max="65535" value="{{ printer.supply_index if printer else 1 }}" required></label>
+<label>فهرس الدرج<input type="number" name="tray_index" min="1" max="65535" value="{{ printer.tray_index if printer else 1 }}" required></label>
+<div class="actions full"><button class="btn primary small" name="action" value="save">حفظ</button>{% if printer %}<button class="btn danger small" name="action" value="remove" formnovalidate>إيقاف القراءة</button>{% endif %}</div></form></details>{% endif %}
+</section>{% else %}<div class="panel full">{{ ui.empty('أضف طابعة إلى الأصول أولًا','printer') }}</div>{% endfor %}</div>
+{% endblock %}

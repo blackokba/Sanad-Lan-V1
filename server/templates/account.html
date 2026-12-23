@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel pad narrow stack">
+<h2>{{ user.display_name }}</h2><p>{{ labels.ROLES[user.role] }} · <bdi>{{ user.username }}</bdi></p>
+<form method="post" action="/account/password" class="stack">{{ ui.guard() }}<h3>تغيير كلمة المرور</h3>
+<label>كلمة المرور الحالية<input name="current_password" type="password" maxlength="200" required autocomplete="current-password"></label>
+<label>كلمة مرور جديدة<input name="password" type="password" minlength="12" maxlength="200" required autocomplete="new-password"></label>
+<label>تأكيد الكلمة الجديدة<input name="confirm" type="password" minlength="12" maxlength="200" required autocomplete="new-password"></label>
+<p class="muted">الأدنى 12 محرفًا. سيُسجَّل خروجك من كل المتصفحات.</p><button class="btn primary">حفظ وتسجيل الخروج</button></form>
+</section>
+{% endblock %}

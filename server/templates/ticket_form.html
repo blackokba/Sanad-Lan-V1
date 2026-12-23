@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel pad narrow"><form method="post" action="/tickets" class="stack" enctype="multipart/form-data">{{ ui.guard() }}
+<label>عنوان المشكلة<input name="subject" required minlength="3" maxlength="140"></label>
+<label>وصف المشكلة<textarea name="description" rows="5" required minlength="5" maxlength="4000"></textarea></label>
+<div class="form-grid"><label>الأصل المرتبط<select name="asset_id">{{ ui.devices(assets,selected,'غير مرتبط بأصل') }}</select></label><label>الأولوية<select name="priority">{{ ui.options(labels.PRIORITIES,'normal') }}</select></label></div>
+<label>صورة أو لقطة شاشة (اختياري)<input name="image" type="file" accept="image/png,image/jpeg"><small>PNG أو JPEG حتى 4 ميبيبايت. أخفِ أي معلومات حساسة من الصورة أولًا.</small></label>
+<div class="actions"><button class="btn primary">{{ ui.icon('send',17) }}إرسال التذكرة</button><a class="btn" href="/tickets">إلغاء</a></div>
+</form></section>{% endblock %}

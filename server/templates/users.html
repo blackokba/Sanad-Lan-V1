@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<details class="panel fold"><summary>{{ ui.icon('user-plus') }} إضافة مستخدم</summary>
+<form action="/admin/users" method="post" class="form-grid">{{ ui.guard() }}
+<label>اسم المستخدم اللاتيني<input dir="ltr" name="username" autocomplete="off" required minlength="3" maxlength="48" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,47}"></label>
+<label>اسم العرض<input name="display_name" required minlength="2" maxlength="90"></label>
+<label>الدور<select name="role">{{ ui.options(labels.ROLES,'employee') }}</select></label>
+<label>كلمة مرور خاصة · 12 محرفًا على الأقل<input type="password" name="password" minlength="12" maxlength="200" autocomplete="new-password" required></label>
+<label class="inline-check"><input type="checkbox" name="can_remote">تفويض الدعم عن بُعد (للفني فقط)</label>
+<button class="btn primary">إنشاء الحساب</button></form></details>
+<section class="panel"><div class="panel-head"><h3>الحسابات <span class="mini-count">{{ users|length }}</span></h3></div><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th><th>الدعم عن بُعد</th><th>إدارة الوصول</th></tr></thead><tbody>
+{% for u in users %}<tr><td><strong>{{ u.display_name }}</strong><small><bdi>{{ u.username }}</bdi></small></td><td>{{ labels.ROLES[u.role] }}</td><td><span class="badge {{ 'active' if u.active else 'retired' }}">{{ 'نشط' if u.active else 'معطّل' }}</span></td><td>{{ 'مخوّل' if u.remote_allowed else '—' }}</td><td>
+{% if u.id!=user.id %}<form class="actions" action="/admin/users/{{ u.id }}/access" method="post" data-confirm="سيتم إنهاء جلسات هذا المستخدم. هل تريد المتابعة؟">{{ ui.guard() }}<button class="btn small" name="action" value="{{ 'disable' if u.active else 'enable' }}">{{ 'تعطيل' if u.active else 'تفعيل' }}</button>
+{% if u.role=='technician' and u.active %}<button class="btn small" name="action" value="{{ 'revoke_remote' if u.can_remote else 'grant_remote' }}">{{ 'سحب التفويض' if u.can_remote else 'تفويض الدعم' }}</button>{% endif %}</form>{% else %}<a class="text-link" href="/account">حسابي</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
